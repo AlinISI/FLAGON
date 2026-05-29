@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLAGON Stakeholder Map — Intellisense Systems SBIR Phase II</title>
+<style>
+:root {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f9fafb;
+  --color-background-tertiary: #f3f4f6;
+  --color-border-secondary: #e5e7eb;
+  --border-radius-lg: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text-primary: #f9fafb;
+    --color-text-secondary: #9ca3af;
+    --color-background-primary: #111827;
+    --color-background-secondary: #1f2937;
+    --color-background-tertiary: #374151;
+    --color-border-secondary: #374151;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--color-background-primary);font-family:var(--font-sans);min-height:100vh}
+.topbar{background:var(--color-background-secondary);border-bottom:1px solid var(--color-border-secondary);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:100}
+.topbar h1{font-size:13px;font-weight:600;color:var(--color-text-primary)}
+.topbar-sub{font-size:11px;color:var(--color-text-secondary)}
+.wrap{padding:12px;font-family:var(--font-sans)}
+.leg{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;font-size:11px;color:var(--color-text-secondary);align-items:center}
+.li{display:flex;align-items:center;gap:4px}
+.lc{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cv{position:relative;width:100%;height:1220px;overflow-x:auto}
+.cv svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.nd{position:absolute;border-radius:10px;padding:7px 10px;font-size:11px;border:0.5px solid;cursor:pointer;transition:transform .15s, box-shadow .15s;width:148px;line-height:1.35}
+.nd:hover{transform:translateY(-3px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.nd.active{box-shadow:0 0 0 2px #3b82f6}
+.nm{font-weight:500;font-size:12px;line-height:1.3}
+.rl{font-size:10px;margin-top:2px;opacity:.8}
+.og{font-size:10px;margin-top:1px;opacity:.6}
+.st{position:absolute;top:4px;right:6px;font-size:12px;color:#c9a227}
+.tg{font-size:9px;margin-top:3px;opacity:.65;font-style:italic}
+.nv{background:#E6F1FB;border-color:#185FA5;color:#0C447C}
+.jf{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.id{background:#FAEEDA;border-color:#854F0B;color:#633806}
+.sd{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+.us{background:#E1F5EE;border-color:#0F6E56;color:#085041}
+.nw{background:#dbeeff;border-color:#185FA5;color:#042C53;border-width:1.5px}
+.rt{background:#F1EFE8;border-color:#5F5E5A;color:#444441}
+.sr{background:#F1EFE8;border-color:#B4B2A9;color:#5F5E5A}
+@media(prefers-color-scheme:dark){
+  .nv{background:#0C447C;border-color:#85B7EB;color:#B5D4F4}
+  .jf{background:#27500A;border-color:#97C459;color:#C0DD97}
+  .id{background:#633806;border-color:#EF9F27;color:#FAC775}
+  .sd{background:#3C3489;border-color:#AFA9EC;color:#CECBF6}
+  .us{background:#085041;border-color:#5DCAA5;color:#9FE1CB}
+  .nw{background:#042C53;border-color:#85B7EB;color:#B5D4F4;border-width:1.5px}
+  .rt{background:#2C2C2A;border-color:#888780;color:#D3D1C7}
+  .sr{background:#2C2C2A;border-color:#5F5E5A;color:#888780}
+}
+.pan{background:var(--color-background-primary);border:1px solid var(--color-border-secondary);padding:14px 16px;display:none;margin-top:8px;border-radius:var(--border-radius-lg);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.pan.open{display:block}
+.pan h3{font-size:13px;font-weight:600;margin-bottom:2px;color:var(--color-text-primary)}
+.pm{color:var(--color-text-secondary);font-size:11px;margin-bottom:8px;border-bottom:1px solid var(--color-border-secondary);padding-bottom:8px}
+.pi{font-size:11px;line-height:1.7;color:var(--color-text-primary)}
+.pi b{font-weight:600}
+.xb{float:right;cursor:pointer;font-size:16px;color:var(--color-text-secondary);background:none;border:none;padding:0;line-height:1;margin-left:8px}
+.xb:hover{color:var(--color-text-primary)}
+.ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid var(--color-border-secondary)}
+.ac-label{font-size:10px;color:var(--color-text-secondary);width:100%;margin-bottom:2px}
+.ab{font-size:10px;padding:4px 10px;border:1px solid var(--color-border-secondary);border-radius:6px;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-primary);transition:background .1s}
+.ab:hover{background:var(--color-background-tertiary)}
+.toast{position:fixed;bottom:20px;right:20px;background:#1f2937;color:#f9fafb;padding:10px 16px;border-radius:8px;font-size:12px;font-family:var(--font-sans);box-shadow:0 4px 12px rgba(0,0,0,.2);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:999;max-width:320px}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <div class="topbar h1" style="font-size:13px;font-weight:600;color:var(--color-text-primary)">FLAGON Stakeholder Map</div>
+    <div class="topbar-sub">Intellisense Systems · SBIR Phase II · Contract N68335-25-C-0341 · Award end Dec 2027</div>
+  </div>
+  <div style="font-size:10px;color:var(--color-text-secondary)">Click any node to expand · Prompts copy to clipboard</div>
+</div>
+
+<div class="wrap">
+<div class="leg">
+  <div class="li"><div class="lc" style="background:#378ADD"></div>Navy/Gov't</div>
+  <div class="li"><div class="lc" style="background:#3B6D11"></div>F-35 JPO</div>
+  <div class="li"><div class="lc" style="background:#BA7517"></div>Industry</div>
+  <div class="li"><div class="lc" style="background:#534AB7"></div>Standards</div>
+  <div class="li"><div class="lc" style="background:#1D9E75"></div>Intellisense</div>
+  <div class="li"><div class="lc" style="background:#888780"></div>Retired/context</div>
+  <div class="li"><div class="lc" style="background:#B4B2A9"></div>Sister warfare ctr</div>
+  <div class="li"><span style="font-size:13px;color:#c9a227">★</span>&nbsp;Known contact</div>
+</div>
+<div class="cv" id="cv"><svg id="svgl"></svg>
+
+<!-- ROW 1: Navy left | NAVAIR SBIR center | OUSD right -->
+<div class="nd nv" id="don" style="top:10px;left:10px"><div class="nm">Dept. of the Navy</div><div class="rl">Echelon II oversight</div><div class="og">ASN (RD&A)</div></div>
+<div class="nd nv" id="navair" style="top:10px;left:200px"><div class="nm">NAVAIR</div><div class="rl">Naval Air Systems Cmd</div><div class="og">Patuxent River, MD</div></div>
+<div class="nd nv" id="navair_sbir" style="top:10px;left:362px"><div class="nm">NAVAIR SBIR Program Office</div><div class="rl">Phase II.5 &amp; III transition</div><div class="og">Patuxent River, MD</div></div>
+<div class="nd jf" id="ousd" style="top:10px;right:10px"><div class="nm">OUSD (A&amp;S)</div><div class="rl">Policy &amp; oversight</div><div class="og">Top of acquisition system</div></div>
+
+<div class="nd nv" id="williams" style="top:88px;left:362px"><div class="nm">Matthew Williams</div><div class="rl">Phase II.5 &amp; III Lead</div><div class="og">NAVAIR SBIR Program Office</div></div>
+<div class="nd jf" id="safaq" style="top:74px;right:10px"><div class="nm">SAF/AQ</div><div class="rl">Air Force Acq. Executive</div><div class="og">JPO reporting senior</div><div class="tg">Milestone Decision Authority</div></div>
+
+<!-- ROW 2: Navy left/center | JPO far right -->
+<div class="nd nw" id="nawcad" style="top:175px;left:10px"><div class="nm">NAWCAD</div><div class="rl">Naval Air Warfare Ctr Aircraft Div</div><div class="og">Patuxent River, MD</div><div class="tg">RDT&amp;E support to JPO</div></div>
+<div class="nd sr" id="nswc" style="top:175px;left:172px"><div class="nm">NSWC</div><div class="rl">Naval Surface Warfare Ctr</div><div class="og">Dahlgren, VA (HQ)</div><div class="tg">Surface/weapons — not related</div></div>
+<div class="nd sr" id="nuwc" style="top:175px;left:334px"><div class="nm">NUWC</div><div class="rl">Naval Undersea Warfare Ctr</div><div class="og">Newport, RI (HQ)</div><div class="tg">Submarines/sonar — not related</div></div>
+<div class="nd jf" id="jpo" style="top:175px;right:10px"><div class="nm">F-35 JPO</div><div class="rl">Lightning II Joint Program Office</div><div class="og">Arlington, VA</div></div>
+
+<!-- ROW 3: Gail Miller freed to left | JPO contacts on right -->
+<div class="nd nw" id="gmiller" style="top:285px;left:10px"><div class="nm">Gail Miller</div><div class="rl">Air Vehicle Dept SBIR Coord.</div><div class="og">NAWCAD</div><div class="tg">Bridges Vamos ↔ SBIR office</div></div>
+<div class="nd jf" id="grant" style="top:315px;right:334px"><div class="nm">Capt. Mitch "Bucky" Grant</div><div class="rl">CO &amp; Maj. Program Manager</div><div class="og">F-35 Propulsion Systems, USN</div><div class="tg">Propulsion–airframe boundary</div></div>
+<div class="nd jf" id="wiseman" style="top:315px;right:174px"><div class="st">★</div><div class="nm">Garet Wiseman</div><div class="rl">Acquisition — CIV</div><div class="og">OUSD (A&amp;S) / JSF</div><div class="tg">OSD-level oversight, not JPO staff</div></div>
+<div class="nd jf" id="masiello" style="top:315px;right:10px"><div class="nm">Lt. Gen. Gregory Masiello</div><div class="rl">PEO — F-35 JPO</div><div class="og">USMC, as of Jul 2025</div></div>
+
+<!-- ROW 4: All Navy — cosgrove moved to left -->
+<div class="nd nv" id="reardon" style="top:445px;left:10px"><div class="nm">Bill Reardon</div><div class="rl">Director, Air Systems Group</div><div class="og">NAWCAD</div><div class="tg">Verified — LinkedIn</div></div>
+<div class="nd nv" id="vamos" style="top:445px;left:185px"><div class="st">★</div><div class="nm">Mike Vamos</div><div class="rl">TPOC — Thermal Mgmt Branch</div><div class="og">NAWCAD, Pax River</div></div>
+<div class="nd nv" id="cosgrove" style="top:445px;left:334px"><div class="st">★</div><div class="nm">Michael Cosgrove</div><div class="rl">SME — tech authority, NAWCAD</div><div class="og">JPO-embedded (USA) tag</div><div class="tg">F-35 Global Address List</div></div>
+
+<!-- Intellisense hub -->
+<div class="nd us" id="intel" style="top:575px;left:50%;transform:translateX(-50%);width:162px;border-width:2px;text-align:center;z-index:5"><div class="nm">Intellisense Systems</div><div class="rl">FLAGON developer</div><div class="og">Torrance, CA</div></div>
+
+<!-- George Allison — direct contact, close to intel -->
+<div class="nd id" id="bae" style="top:645px;left:346px"><div class="st">★</div><div class="nm">George Allison</div><div class="rl">F-35 Build Line Support Eng.</div><div class="og">BAE Systems — OBIGGS P1</div><div class="tg">Direct contact · opens FW leads</div></div>
+
+<!-- ROW 6 -->
+<div class="nd sd" id="kwon" style="top:695px;left:10px"><div class="st">★</div><div class="nm">Eddie Kwon</div><div class="rl">ASTM Consultant</div><div class="og">Narion Corp, Seattle</div><div class="tg">Requirements / standards</div></div>
+<div class="nd id" id="eaton" style="top:695px;left:175px"><div class="st">★</div><div class="nm">John Graves</div><div class="rl">Eng. Mgr, Mission Systems</div><div class="og">Eaton, Davenport IA</div><div class="tg">Test access pathway</div></div>
+<div class="nd id" id="grime" style="top:695px;right:10px"><div class="st">★</div><div class="nm">Patricia Grime</div><div class="rl">Procurement Agent</div><div class="og">Boeing Phantom Works</div><div class="tg">RFI 2024, no follow-up</div></div>
+
+<!-- Colin Miller -->
+<div class="nd id" id="colin" style="top:762px;right:170px"><div class="nm">Colin Miller</div><div class="rl">GM, Phantom Works R&amp;D</div><div class="og">Boeing Defense | Nov 2024</div><div class="tg">Not in role during 2024 RFI</div></div>
+
+<!-- ROW 7 -->
+<div class="nd id" id="brockman" style="top:825px;left:10px"><div class="nm">David Brockman</div><div class="rl">BD Manager, Fluid Systems Div</div><div class="og">Parker Aerospace, Irvine CA</div><div class="tg">First point of contact</div></div>
+<div class="nd id" id="jensen" style="top:825px;left:172px"><div class="nm">Bryan Jensen</div><div class="rl">Principal Engr, Tank Inerting</div><div class="og">Parker Aerospace FSD</div><div class="tg">Technical counterpart</div></div>
+<div class="nd id" id="reidy" style="top:825px;left:334px"><div class="nm">Jay Reidy</div><div class="rl">Group President, Aerospace</div><div class="og">Parker Hannifin</div><div class="tg">Reach — exec level</div></div>
+<div class="nd id" id="gillian" style="top:825px;right:10px"><div class="nm">Dan Gillian</div><div class="rl">VP/GM Air Dominance</div><div class="og">Boeing Defense — Grime's dir.</div><div class="tg">Replaced Nordlund late 2024</div></div>
+
+<!-- ROW 8 -->
+<div class="nd id" id="parker" style="top:965px;left:172px"><div class="nm">Parker Aerospace FSD</div><div class="rl">F-35 OBIGGS &amp; fuel sys prime</div><div class="og">Fluid Systems Division</div></div>
+<div class="nd rt" id="nordlund" style="top:965px;right:170px"><div class="nm">Steve Nordlund</div><div class="rl">Fmr. VP/GM Air Dominance</div><div class="og">Boeing — retired late 2024</div><div class="tg">Was Grime's former director</div></div>
+
+<!-- Fort Worth leads -->
+<div class="nd id" id="lmfw" style="top:1080px;left:10px"><div class="nm">LM Fort Worth</div><div class="rl">Vehicle Systems / OBIGGS</div><div class="og">F-35 prime — Fort Worth, TX</div><div class="tg">Prime contractor keyholder</div></div>
+<div class="nd id" id="parkerfaco" style="top:1080px;left:172px"><div class="nm">Parker FSD — FACO</div><div class="rl">Fuel sys. installation team</div><div class="og">Fort Worth assembly site</div><div class="tg">Diff. from Irvine eng. team</div></div>
+<div class="nd id" id="bae_vmc" style="top:1080px;left:334px"><div class="nm">BAE VMC Team</div><div class="rl">Vehicle Mgmt Computer</div><div class="og">Nashua, NH / Endicott, NY</div><div class="tg">Fuel sys. controls interface</div></div>
+<div class="nd jf" id="jpo_prod" style="top:1080px;right:10px"><div class="nm">JPO Production</div><div class="rl">Production Directorate</div><div class="og">Embedded at Fort Worth</div><div class="tg">Production insertion pathway</div></div>
+</div>
+
+<div class="pan" id="pan">
+  <button class="xb" onclick="cp()" title="Close">&#x2715;</button>
+  <h3 id="pn"></h3>
+  <div class="pm" id="pm"></div>
+  <div class="pi" id="pi"></div>
+  <div class="ac" id="pa"></div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const D={
+don:{n:'Dept. of the Navy / ASN (RD&A)',m:'Echelon II | Oversees NAVAIR and PEO JSF reporting chain',i:'<b>Overarching authority.</b> ASN(RD&A) is where both NAVAIR and the F-35 JPO ultimately report for acquisition oversight. Key for Phase III: Congressional adds and Navy S&T funding flow through this level.',a:['Who funds SBIR Phase III transition at NAVAIR?']},
+navair:{n:'NAVAIR — Naval Air Systems Command',m:'Echelon III Systems Command | HQ: Patuxent River, MD',i:'<b>Parent command of NAWCAD.</b> NAVAIR provides full life-cycle support for naval aviation. The NAVAIR SBIR Program Office coordinates Phase II.5 and III transitions for NAVAIR-sponsored SBIRs.',a:['What PEO office manages F-35 Navy procurement?']},
+navair_sbir:{n:'NAVAIR SBIR Program Office',m:'HQ: Patuxent River, MD | Manages Navy SBIR Phase I, II, II.5, and III transitions',i:'<b>Program office coordinating SBIR execution and transition across NAVAIR and its field activities.</b> NAWCAD contracts flow through this office for formal Phase III transition oversight. Matthew Williams is the Phase II.5 & III lead.',a:['What is the Phase II.5 transition process at NAVAIR?','How does NAWCAD coordinate with the NAVAIR SBIR office?']},
+williams:{n:'Matthew Williams',m:'Phase II.5 & III Lead — NAVAIR SBIR Program Office | Patuxent River, MD',i:'<b>Phase II.5 and Phase III transition POC at the NAVAIR SBIR Program Office.</b> Manages the formal SBIR transition process from Phase II through Phase II.5 (Transition Assistance Program) and Phase III. Critical to engage before contract end (Dec 2027). Gail Miller at NAWCAD is the functional bridge.',a:['Draft an intro email to Matthew Williams at the NAVAIR SBIR office','What does Phase II.5 funding cover?']},
+gmiller:{n:'Gail Miller',m:'Air Vehicle Dept SBIR Coordinator — NAWCAD | Patuxent River, MD',i:'<b>NAWCAD-internal SBIR coordinator — bridges technical program staff and the NAVAIR SBIR Program Office.</b> Sits within the Air Vehicle Department, same organizational area as Vamos. Functionally connects Vamos (technical execution) to Williams and the NAVAIR SBIR office (transition administration). Key internal ally for Phase II.5 positioning.',a:['How does NAWCAD coordinate SBIR transitions internally?','What should we prepare for a Phase II.5 application?']},
+ousd:{n:'OUSD (A&S) — Policy & Oversight',m:'Under Secretary of Defense for Acquisition & Sustainment',i:'<b>DoD acquisition authority above both SAF/AQ and the JPO.</b> The formal chain: OUSD(A&S) → SAF/AQ → PEO F-35 / JPO. Also where DoD SBIR policy originates.',a:['What is OUSD A&S role in SBIR Phase III transitions?']},
+safaq:{n:'SAF/AQ — Air Force Service Acquisition Executive',m:'Asst. Secretary of the Air Force (Acq., Technology & Logistics) | Milestone Decision Authority',i:'<b>The JPO\'s actual reporting senior — sits between OUSD(A&S) and the JPO.</b> SAF/AQ is the Milestone Decision Authority. Technology transition decisions for FLAGON must have alignment at this level.',a:['What role does SAF/AQ play in F-35 technology transition?']},
+nawcad:{n:'NAWCAD — Naval Air Warfare Center Aircraft Division',m:'NAVAIR field activity | Patuxent River, MD | RDT&E for naval aircraft systems',i:'<b>Technical home of our program.</b> NAWCAD provides engineering and RDT&E support to the F-35 JPO. The F-35 Integrated Test Force (ITF) at Pax River sits within NAWCAD.',a:['What other NAWCAD branches are relevant to FLAGON?']},
+nswc:{n:'NSWC — Naval Surface Warfare Center',m:'HQ: Dahlgren, VA | NAVSEA field activity',i:'<b>Sister warfare center — not directly relevant to FLAGON.</b> Covers surface ship combat systems. Feeds into NAVSEA rather than NAVAIR.',a:['How do the three Navy warfare centers relate to each other?']},
+nuwc:{n:'NUWC — Naval Undersea Warfare Center',m:'HQ: Newport, RI | NAVSEA field activity',i:'<b>Sister warfare center — not directly relevant to FLAGON.</b> Covers submarines, torpedoes, sonar.',a:['How do the three Navy warfare centers relate to each other?']},
+jpo:{n:'F-35 Lightning II Joint Program Office (JPO)',m:'PEO (F-35) | Arlington, VA | Reports to SAF/AQ as Milestone Decision Authority',i:'<b>The F-35 acquisition authority.</b> Leads full life-cycle program management of F-35A/B/C. Reporting chain: JPO → SAF/AQ → OUSD(A&S). Transition of FLAGON must have JPO buy-in.',a:['How does a SBIR technology get integrated into the F-35 platform?']},
+grant:{n:'Capt. Mitch "Bucky" Grant, USN',m:'CO & Major Program Manager, F-35 Propulsion Systems | ~170 propulsion specialists | F-35 JPO',i:'<b>High-relevance contact — propulsion/airframe boundary.</b> Grant leads the JPO\'s propulsion organization for the F135 engine. Because fuel is the F135\'s primary thermal heat sink, the fuel and inerting system sits directly at the propulsion–air-vehicle interface — his team\'s domain directly overlaps with FLAGON\'s operating environment.',a:['How does fuel thermal management relate to F135 propulsion?','Draft an intro to Capt. Grant framing FLAGON in propulsion terms']},
+wiseman:{n:'Garet Wiseman ★',m:'CIV | OUSD (A&S) / JSF | garet.wiseman@jsf.mil',i:'<b>OSD-level acquisition oversight civilian — the most strategically important contact in your TPOC meetings.</b> His OUSD(A&S)/JSF org tag places him above the JPO. His @jsf.mil email indicates co-location with the JPO (normal for OUSD oversight staff). His presence in monthly TPOC meetings is unusual at OSD level — it signals active tracking of FLAGON as a transition candidate. He has acquisition oversight authority, not just technical opinion. <b>Ask Vamos: "Is Garet the OUSD oversight rep who would evaluate a Phase III acquisition pathway for FLAGON?"</b>',a:["Draft questions for Vamos about Wiseman's acquisition authority","How to brief an OSD-level oversight official vs. a program engineer"]},
+masiello:{n:'Lt. Gen. Gregory L. Masiello, USMC',m:'Program Executive Officer, F-35 JPO | Assumed command Jul 17, 2025 | Reports to SAF/AQ',i:'<b>PEO — uniformed head of the F-35 program.</b> Not a direct BD contact, but his stated priorities shape how you position FLAGON to the JPO.',a:["What are Masiello's stated F-35 technology priorities?"]},
+reardon:{n:'Bill Reardon',m:'Director, Air Systems Group — NAWCAD | Patuxent River, MD | Source: LinkedIn (verified)',i:'<b>Mike Vamos\'s director.</b> Oversees all of ASG. Reserve direct engagement for Phase III milestone briefings.',a:['Should we brief Reardon at Phase II midpoint?']},
+vamos:{n:'Mike Vamos ★',m:'Mech. Engineer | Thermal Mgmt Branch AB24100 | NAWCAD | 570-954-0836 | michael.a.vamos.civ@us.navy.mil',i:'<b>Primary relationship — our TPOC.</b> Monthly reporting contact. Controls access to Wiseman, Cosgrove, and implicitly the JPO. Also the functional link to Gail Miller for SBIR transition coordination. BD: confirm Wiseman\'s acquisition oversight role, understand Cosgrove\'s discipline, build Phase III case through TRL updates.',a:['Draft a Phase II milestone update for Vamos','What questions should we ask Vamos about Wiseman and Cosgrove?']},
+cosgrove:{n:'Michael Cosgrove ★',m:'CIV USN | NAWCAD | michael.p.cosgrove6.civ@us.navy.mil | (USA) — F-35 Global Address List',i:'<b>NAWCAD technical authority formally embedded in the JPO\'s international program infrastructure.</b> The (USA) country designator places him in the JPO\'s Global Address List alongside allied-nation participants — he is a formally registered technical authority, not simply a CC. Together with Wiseman, this gives FLAGON both acquisition oversight and technical authority coverage inside the JPO ecosystem through Vamos as the connector. <b>Ask Vamos: "What technical area does Cosgrove cover in our reviews?"</b>',a:["What questions reveal Cosgrove's technical discipline?","Draft a technical framing of FLAGON for a JPO-embedded SME"]},
+intel:{n:'Intellisense Systems Inc.',m:'SBIR P2 Awardee | Torrance, CA | Contract N68335-25-C-0341 | Award end: Dec 2027',i:'<b>Our company — central hub of this map.</b> Developing the FLAGON fuel tank ullage oxygen sensor. TRL target: 5 by contract end.',a:['What is our Phase III transition strategy?','What BD actions should we prioritize this quarter?']},
+bae:{n:'George Allison ★',m:'F-35 Build Line Support Eng. | BAE Systems US | Fort Worth TX | george.allison@baesystems.com | +1 (817) 201-2597',i:'<b>Phase I collaborator, direct contact, and key into the Fort Worth production ecosystem.</b> Works at the Fort Worth assembly facility alongside LM Vehicle Systems. His position opens four high-value leads: LM Vehicle Systems, Parker FSD FACO team, BAE VMC software, and JPO Production directorate. <b>Plan a Phase III briefing near end of Phase II (late 2027).</b>',a:['What connections can Allison open at Fort Worth?','Draft a re-engagement email to George Allison']},
+kwon:{n:'Eddie Kwon ★',m:'ASTM Consultant | Narion Corp | Seattle, WA | eddie.kwon@narioncorp.com | 503-267-7556',i:'<b>Standards gatekeeper.</b> ASTM standards define the performance specs FLAGON must meet for fielding. Strengthens technical credibility with Wiseman and Parker.',a:['What ASTM standards apply to fuel tank oxygen sensors?']},
+eaton:{n:'John Graves ★',m:'Eng. Manager, Mission Systems | Eaton, Davenport IA | JohnGraves@Eaton.com | (563) 214-7312',i:'<b>Test access pathway.</b> Can facilitate a sensor test at Eaton — critical for TRL advancement. Frame as mutual benefit for Eaton F-35 system integration.',a:['Draft outreach email to Graves about sensor testing']},
+grime:{n:'Patricia Grime ★',m:'Procurement Agent — Boeing Phantom Works | RFI issued 2024, no response',i:'<b>Known contact — warm-cold lead, re-activate.</b> Issued a 2024 RFI for FLAGON. Re-engaging: Gillian is the right director to have awareness. Colin Miller is her GM but was not in role during the RFI.',a:['Draft a follow-up referencing the 2024 RFI and the Boeing leadership change']},
+colin:{n:'Colin Miller',m:'GM, Phantom Works R&D — Boeing Defense | Arrived Nov 2024',i:'<b>Phantom Works R&D authority — not in role when the 2024 RFI was issued.</b> Arrived Nov 2024, same period as Nordlund\'s departure. Sits between Gillian (VP/GM Air Dominance) and Grime (Procurement). A newer stakeholder with no prior FLAGON exposure.',a:["How does Boeing Phantom Works R&D engage with SBIR awardees?"]},
+brockman:{n:'David Brockman',m:'BD Manager, Fluid Systems Division — Parker Aerospace | Irvine, CA',i:'<b>First point of contact at Parker FSD.</b> Publicly identified BD lead for Parker\'s F-35 fuel and inerting system work.',a:['Draft an outreach email to David Brockman at Parker FSD']},
+jensen:{n:'Bryan Jensen',m:'Principal Engineer, Fuel Tank Inerting — Parker Aerospace FSD | Irvine, CA',i:'<b>Technical counterpart at Parker FSD.</b> Named principal engineer for fuel tank inerting — deepest technical resource on the OBIGGS system FLAGON must interface with.',a:['What interface requirements would Jensen care about for FLAGON?']},
+reidy:{n:'Jay Reidy',m:'Group President, Aerospace Group — Parker Hannifin | Source: LinkedIn (3rd degree)',i:'<b>Executive-level reach — approach with caution.</b> Establish Brockman and Jensen first.',a:['When would it make sense to engage Jay Reidy?']},
+parker:{n:'Parker Aerospace FSD',m:'Fluid Systems Division | Irvine, CA | F-35 OBIGGS & complete fuel system prime since mid-1990s',i:'<b>F-35 OBIGGS and fuel system owner.</b> Contacts: Brockman (BD), Jensen (engineering), Reidy (executive). FACO installation team at Fort Worth accessible through Allison.',a:["What is Parker FSD's OBIGGS system architecture?"]},
+gillian:{n:'Dan Gillian',m:'VP/GM Air Dominance — Boeing Defense | Replaced Steve Nordlund late 2024',i:'<b>Grime\'s current director — the right Boeing leader to have awareness when re-engaging on the 2024 RFI.</b> Colin Miller (GM Phantom Works R&D) reports to him.',a:["Draft a re-engagement strategy for Boeing given the Nordlund→Gillian transition"]},
+nordlund:{n:'Steve Nordlund (retired)',m:'Fmr. VP/GM Air Dominance & Phantom Works — Boeing | Retired late 2024 | Now EVP, Oshkosh Corp.',i:'<b>Former director — context only.</b> The 2024 RFI was likely issued under his tenure.',a:["How does Nordlund's departure affect our Boeing re-engagement strategy?"]},
+lmfw:{n:'LM Fort Worth — Vehicle Systems',m:'F-35 prime contractor | Fort Worth, TX | OBIGGS integration | Works alongside BAE at FACO',i:'<b>Prime contractor keyholder for F-35 vehicle systems and OBIGGS integration.</b> Lockheed Martin Fort Worth owns vehicle-level integration of all systems including fuel/OBIGGS. Works side by side with BAE on the final assembly line. Allison\'s position gives a natural path in.',a:["What is LM Fort Worth's role in F-35 fuel system integration?","Draft an intro to LM Fort Worth via George Allison"]},
+parkerfaco:{n:'Parker FSD — FACO Install Team',m:'Parker Aerospace FSD | Fort Worth FACO | Different team from Irvine engineering',i:'<b>Installation-side Parker team at Fort Worth — distinct from the Irvine engineering team.</b> The FACO team installs the system on production aircraft. Would know production installation constraints affecting FLAGON integration.',a:['What are the installation interface requirements for sensors at the FACO?']},
+bae_vmc:{n:'BAE VMC Team',m:'Vehicle Management Computer | Nashua, NH / Endicott, NY | Fuel system controls interface',i:'<b>Potential lead via Allison — fuel system controls software interface.</b> BAE\'s VMC team writes avionics software interfacing with fuel system sensors and controls. If FLAGON output is read by the VMC (likely for OBIGGS control logic), this team defines the interface spec.',a:['How does the F-35 VMC interface with fuel system sensors?']},
+jpo_prod:{n:'JPO Production Directorate',m:'F-35 JPO | Embedded at Fort Worth | Production and delivery oversight',i:'<b>JPO production team embedded at the Lockheed Martin FACO.</b> If FLAGON transitions to production aircraft, this team\'s buy-in is required alongside the JPO engineering side. Allison\'s Fort Worth position provides proximity.',a:['How does the JPO Production directorate influence technology insertion on production aircraft?']}
+};
+
+let activeNode = null;
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function sendPrompt(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast('📋 Copied to clipboard: "' + text + '"'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    toast('📋 Copied to clipboard: "' + text + '"');
+  }
+}
+
+function cp() {
+  document.getElementById('pan').classList.remove('open');
+  if (activeNode) { document.getElementById(activeNode)?.classList.remove('active'); activeNode = null; }
+}
+
+function op(id) {
+  const d = D[id]; if (!d) return;
+  if (activeNode) document.getElementById(activeNode)?.classList.remove('active');
+  activeNode = id;
+  document.getElementById(id)?.classList.add('active');
+  document.getElementById('pn').textContent = d.n;
+  document.getElementById('pm').textContent = d.m;
+  document.getElementById('pi').innerHTML = d.i;
+  const ar = document.getElementById('pa'); ar.innerHTML = '';
+  if (d.a && d.a.length) {
+    const lbl = document.createElement('div'); lbl.className = 'ac-label'; lbl.textContent = 'Copy prompt:';
+    ar.appendChild(lbl);
+    d.a.forEach(t => {
+      const b = document.createElement('button'); b.className = 'ab';
+      b.textContent = t + ' ↗';
+      b.onclick = () => sendPrompt(t);
+      ar.appendChild(b);
+    });
+  }
+  document.getElementById('pan').classList.add('open');
+  document.getElementById('pan').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+document.querySelectorAll('.nd').forEach(el => el.addEventListener('click', () => op(el.id)));
+
+function mid(id) {
+  const cv = document.getElementById('cv'), el = document.getElementById(id);
+  if (!el || !cv) return null;
+  const c = cv.getBoundingClientRect(), e = el.getBoundingClientRect();
+  return { x: e.left - c.left + e.width / 2, y: e.top - c.top + e.height / 2 };
+}
+
+function ln(s, a, b, col, dash) {
+  const pa = mid(a), pb = mid(b); if (!pa || !pb) return;
+  const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  l.setAttribute('x1', pa.x); l.setAttribute('y1', pa.y);
+  l.setAttribute('x2', pb.x); l.setAttribute('y2', pb.y);
+  l.setAttribute('stroke', col); l.setAttribute('stroke-width', '1');
+  l.setAttribute('opacity', '0.28');
+  if (dash) l.setAttribute('stroke-dasharray', '4 3');
+  s.appendChild(l);
+}
+
+function draw() {
+  const s = document.getElementById('svgl'); s.innerHTML = '';
+  ln(s,'don','navair','#378ADD');
+  ln(s,'don','ousd','#3B6D11');
+  ln(s,'navair','nawcad','#378ADD');
+  ln(s,'navair','nswc','#888',true);
+  ln(s,'navair','nuwc','#888',true);
+  ln(s,'navair','navair_sbir','#378ADD');
+  ln(s,'navair_sbir','nawcad','#378ADD',true);
+  ln(s,'navair_sbir','williams','#378ADD');
+  ln(s,'ousd','safaq','#3B6D11');
+  ln(s,'safaq','jpo','#3B6D11');
+  ln(s,'nawcad','jpo','#378ADD',true);
+  ln(s,'nawcad','gmiller','#378ADD');
+  ln(s,'gmiller','navair_sbir','#378ADD',true);
+  ln(s,'gmiller','vamos','#378ADD',true);
+  ln(s,'jpo','wiseman','#3B6D11');
+  ln(s,'jpo','masiello','#3B6D11');
+  ln(s,'jpo','grant','#3B6D11');
+  ln(s,'nawcad','reardon','#378ADD');
+  ln(s,'nawcad','vamos','#378ADD');
+  ln(s,'nawcad','cosgrove','#378ADD');
+  ln(s,'cosgrove','jpo','#378ADD',true);
+  ln(s,'vamos','wiseman','#888',true);
+  ln(s,'vamos','cosgrove','#888',true);
+  ln(s,'vamos','intel','#1D9E75');
+  ln(s,'intel','grant','#1D9E75',true);
+  ln(s,'intel','kwon','#534AB7',true);
+  ln(s,'intel','eaton','#BA7517',true);
+  ln(s,'intel','grime','#BA7517',true);
+  ln(s,'intel','brockman','#BA7517',true);
+  ln(s,'intel','bae','#BA7517');
+  ln(s,'grime','gillian','#BA7517');
+  ln(s,'gillian','colin','#BA7517');
+  ln(s,'colin','grime','#BA7517');
+  ln(s,'gillian','nordlund','#888',true);
+  ln(s,'brockman','parker','#BA7517');
+  ln(s,'jensen','parker','#BA7517');
+  ln(s,'reidy','parker','#BA7517',true);
+  ln(s,'bae','lmfw','#BA7517',true);
+  ln(s,'bae','parkerfaco','#BA7517',true);
+  ln(s,'bae','bae_vmc','#BA7517',true);
+  ln(s,'bae','jpo_prod','#3B6D11',true);
+  ln(s,'intel','lmfw','#1D9E75',true);
+  ln(s,'jpo','jpo_prod','#3B6D11',true);
+  ln(s,'lmfw','jpo_prod','#3B6D11',true);
+  ln(s,'parker','parkerfaco','#BA7517',true);
+}
+
+setTimeout(draw, 300);
+window.addEventListener('resize', draw);
+</script>
+</body>
+</html>
