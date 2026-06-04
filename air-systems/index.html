@@ -1,1 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASG Org Tree</title>
+<style>
+body { margin: 0; padding: 16px; background: #111827; font-family: system-ui, sans-serif; }
+svg { width: 100%; max-width: 900px; display: block; margin: 0 auto; }
+.th { font-size: 13px; font-weight: 600; fill: #f9fafb; }
+.ts { font-size: 11px; font-weight: 400; fill: #9ca3af; }
+.blue rect  { fill: #0C447C; stroke: #85B7EB; stroke-width: 0.5; }
+.teal rect  { fill: #085041; stroke: #5DCAA5; stroke-width: 1; }
+.purple rect{ fill: #3C3489; stroke: #AFA9EC; stroke-width: 0.5; }
+.gray rect  { fill: #2C2C2A; stroke: #5F5E5A; stroke-width: 0.5; }
+.blue .th   { fill: #B5D4F4; }
+.blue .ts   { fill: #85B7EB; }
+.teal .th   { fill: #9FE1CB; }
+.teal .ts   { fill: #5DCAA5; }
+.purple .th { fill: #CECBF6; }
+.purple .ts { fill: #AFA9EC; }
+.gray .th   { fill: #D3D1C7; }
+.gray .ts   { fill: #888780; }
+line { stroke: #4B5563; stroke-width: 0.5; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 680 860" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>NAWCAD ASG Org Tree</title>
 
+<!-- T1: NAWCAD -->
+<g class="blue">
+  <rect x="215" y="16" width="250" height="48" rx="8"/>
+  <text class="th" x="340" y="36" text-anchor="middle" dominant-baseline="central">NAWCAD</text>
+  <text class="ts" x="340" y="52" text-anchor="middle" dominant-baseline="central">Naval Air Warfare Ctr Aircraft Div</text>
+</g>
+<line x1="340" y1="64" x2="340" y2="86"/>
+
+<!-- T2: ASG -->
+<g class="blue">
+  <rect x="165" y="86" width="350" height="48" rx="8"/>
+  <text class="th" x="340" y="104" text-anchor="middle" dominant-baseline="central">Air Systems Group (ASG)</text>
+  <text class="ts" x="340" y="120" text-anchor="middle" dominant-baseline="central">Bill Reardon — Exec. Director SES/SSTM</text>
+</g>
+<line x1="340" y1="134" x2="340" y2="150"/>
+
+<!-- T3 peer bracket -->
+<line x1="200" y1="150" x2="480" y2="150"/>
+<line x1="200" y1="150" x2="200" y2="166"/>
+<line x1="480" y1="150" x2="480" y2="166"/>
+
+<g class="blue">
+  <rect x="76" y="166" width="248" height="48" rx="8"/>
+  <text class="th" x="200" y="184" text-anchor="middle" dominant-baseline="central">Steven Donaldson</text>
+  <text class="ts" x="200" y="200" text-anchor="middle" dominant-baseline="central">Director, AVE Dept (SSTM)</text>
+</g>
+<g class="blue">
+  <rect x="356" y="166" width="248" height="48" rx="8"/>
+  <text class="th" x="480" y="184" text-anchor="middle" dominant-baseline="central">Clyde Simmerman</text>
+  <text class="ts" x="480" y="200" text-anchor="middle" dominant-baseline="central">SSTM, Air Vehicle Eng. Dept</text>
+</g>
+
+<!-- converge to AVE divs -->
+<line x1="200" y1="214" x2="200" y2="232"/>
+<line x1="200" y1="232" x2="340" y2="232"/>
+<line x1="480" y1="214" x2="480" y2="232"/>
+<line x1="480" y1="232" x2="340" y2="232"/>
+<line x1="340" y1="232" x2="340" y2="248"/>
+
+<!-- T4a: AVE Divisions — 5 × 112px + 4 × 12px gaps = 608, start=36 -->
+<line x1="36"  y1="248" x2="644" y2="248"/>
+<line x1="36"  y1="248" x2="36"  y2="264"/>
+<line x1="160" y1="248" x2="160" y2="264"/>
+<line x1="284" y1="248" x2="284" y2="264"/>
+<line x1="408" y1="248" x2="408" y2="264"/>
+<line x1="532" y1="248" x2="532" y2="264"/>
+
+<g class="gray">
+  <rect x="36" y="264" width="112" height="52" rx="8"/>
+  <text class="th" x="92" y="283" text-anchor="middle" dominant-baseline="central">Aeromechanics</text>
+  <text class="ts" x="92" y="299" text-anchor="middle" dominant-baseline="central">Div · confirmed</text>
+</g>
+<g class="gray">
+  <rect x="160" y="264" width="112" height="52" rx="8"/>
+  <text class="th" x="216" y="280" text-anchor="middle" dominant-baseline="central">Structures</text>
+  <text class="ts" x="216" y="295" text-anchor="middle" dominant-baseline="central">AB2200 · confirmed</text>
+  <text class="ts" x="216" y="309" text-anchor="middle" dominant-baseline="central">NAWCAD RFP</text>
+</g>
+<g class="gray">
+  <rect x="284" y="264" width="112" height="52" rx="8"/>
+  <text class="th" x="340" y="283" text-anchor="middle" dominant-baseline="central">Materials</text>
+  <text class="ts" x="340" y="299" text-anchor="middle" dominant-baseline="central">Div · confirmed</text>
+</g>
+<g class="blue">
+  <rect x="408" y="264" width="112" height="52" rx="8"/>
+  <text class="th" x="464" y="280" text-anchor="middle" dominant-baseline="central">Subsystems</text>
+  <text class="ts" x="464" y="295" text-anchor="middle" dominant-baseline="central">AB242 · confirmed</text>
+  <text class="ts" x="464" y="309" text-anchor="middle" dominant-baseline="central">QPL letter 2022</text>
+</g>
+<g class="gray">
+  <rect x="532" y="264" width="112" height="52" rx="8"/>
+  <text class="th" x="588" y="283" text-anchor="middle" dominant-baseline="central">S&amp;T</text>
+  <text class="ts" x="588" y="299" text-anchor="middle" dominant-baseline="central">Div · confirmed</text>
+</g>
+
+<!-- Subsystems → Thoman -->
+<line x1="464" y1="316" x2="464" y2="332"/>
+<line x1="340" y1="332" x2="464" y2="332"/>
+<line x1="340" y1="332" x2="340" y2="348"/>
+
+<!-- T4b: Thoman -->
+<g class="blue">
+  <rect x="180" y="348" width="320" height="48" rx="8"/>
+  <text class="th" x="340" y="366" text-anchor="middle" dominant-baseline="central">Steven J. Thoman</text>
+  <text class="ts" x="340" y="382" text-anchor="middle" dominant-baseline="central">Head, Subsystems Division (AB242)</text>
+</g>
+
+<!-- T5: 5 branches × 120px + 4 × 10px = 640, start=20 -->
+<line x1="340" y1="396" x2="340" y2="414"/>
+<line x1="20"  y1="414" x2="660" y2="414"/>
+<line x1="20"  y1="414" x2="20"  y2="430"/>
+<line x1="150" y1="414" x2="150" y2="430"/>
+<line x1="280" y1="414" x2="280" y2="430"/>
+<line x1="410" y1="414" x2="410" y2="430"/>
+<line x1="540" y1="414" x2="540" y2="430"/>
+
+<g class="gray">
+  <rect x="20" y="430" width="120" height="76" rx="8"/>
+  <text class="th" x="80" y="452" text-anchor="middle" dominant-baseline="central">Hydraulics</text>
+  <text class="ts" x="80" y="470" text-anchor="middle" dominant-baseline="central">Branch</text>
+  <text class="ts" x="80" y="486" text-anchor="middle" dominant-baseline="central">Unconfirmed</text>
+</g>
+<g class="gray">
+  <rect x="150" y="430" width="120" height="76" rx="8"/>
+  <text class="th" x="210" y="452" text-anchor="middle" dominant-baseline="central">Fuel Systems</text>
+  <text class="ts" x="210" y="470" text-anchor="middle" dominant-baseline="central">Branch</text>
+  <text class="ts" x="210" y="486" text-anchor="middle" dominant-baseline="central">Unconfirmed</text>
+</g>
+<g class="teal">
+  <rect x="280" y="430" width="120" height="76" rx="8"/>
+  <text class="th" x="340" y="449" text-anchor="middle" dominant-baseline="central">Thermal Mgmt</text>
+  <text class="ts" x="340" y="465" text-anchor="middle" dominant-baseline="central">AB24100</text>
+  <text class="ts" x="340" y="481" text-anchor="middle" dominant-baseline="central">★ Vamos</text>
+  <text class="ts" x="340" y="497" text-anchor="middle" dominant-baseline="central">★ Kubina (alt)</text>
+</g>
+<g class="purple">
+  <rect x="410" y="430" width="120" height="76" rx="8"/>
+  <text class="th" x="470" y="449" text-anchor="middle" dominant-baseline="central">Thermal Systems</text>
+  <text class="ts" x="470" y="465" text-anchor="middle" dominant-baseline="central">AIR-4.3.5.1</text>
+  <text class="ts" x="470" y="481" text-anchor="middle" dominant-baseline="central">★ Cosgrove</text>
+  <text class="ts" x="470" y="497" text-anchor="middle" dominant-baseline="central">2015 sign block</text>
+</g>
+<g class="gray">
+  <rect x="540" y="430" width="120" height="76" rx="8"/>
+  <text class="th" x="600" y="449" text-anchor="middle" dominant-baseline="central">Landing Gear /</text>
+  <text class="th" x="600" y="465" text-anchor="middle" dominant-baseline="central">Mechanical</text>
+  <text class="ts" x="600" y="481" text-anchor="middle" dominant-baseline="central">Branch</text>
+  <text class="ts" x="600" y="497" text-anchor="middle" dominant-baseline="central">Unconfirmed</text>
+</g>
+
+<!-- T6: Vamos + Kubina under Thermal Mgmt -->
+<line x1="340" y1="506" x2="340" y2="528"/>
+<line x1="268" y1="528" x2="412" y2="528"/>
+<line x1="268" y1="528" x2="268" y2="544"/>
+<line x1="412" y1="528" x2="412" y2="544"/>
+
+<g class="teal">
+  <rect x="196" y="544" width="144" height="48" rx="8"/>
+  <text class="th" x="268" y="562" text-anchor="middle" dominant-baseline="central">Mike Vamos ★</text>
+  <text class="ts" x="268" y="578" text-anchor="middle" dominant-baseline="central">TPOC — AB24100</text>
+</g>
+<g class="teal">
+  <rect x="340" y="544" width="144" height="48" rx="8"/>
+  <text class="th" x="412" y="562" text-anchor="middle" dominant-baseline="central">Michael Kubina</text>
+  <text class="ts" x="412" y="578" text-anchor="middle" dominant-baseline="central">Alt TPOC</text>
+</g>
+
+<!-- Legend -->
+<rect x="40" y="620" width="600" height="104" rx="8" fill="none" stroke="#374151" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="ts" x="340" y="640" text-anchor="middle" dominant-baseline="central" fill="#6B7280">Source key</text>
+<rect x="56" y="652" width="10" height="10" rx="2" fill="#0C447C" stroke="#85B7EB" stroke-width="0.5"/>
+<text class="ts" x="74" y="661" dominant-baseline="central">Confirmed — USAJOBS / contract / QPL letter / Industry Day</text>
+<rect x="56" y="672" width="10" height="10" rx="2" fill="#085041" stroke="#5DCAA5" stroke-width="0.5"/>
+<text class="ts" x="74" y="681" dominant-baseline="central">Confirmed — AB24100 Thermal Mgmt Branch (Vamos USAJOBS + contract)</text>
+<rect x="56" y="692" width="10" height="10" rx="2" fill="#3C3489" stroke="#AFA9EC" stroke-width="0.5"/>
+<text class="ts" x="74" y="701" dominant-baseline="central">Confirmed — AIR-4.3.5.1 Thermal Systems Branch (Cosgrove 2015 sign block)</text>
+<rect x="56" y="712" width="10" height="10" rx="2" fill="#2C2C2A" stroke="#5F5E5A" stroke-width="0.5"/>
+<text class="ts" x="74" y="721" dominant-baseline="central">Confirmed division name · internal branch structure unconfirmed</text>
+
+<!-- Bottom note -->
+<rect x="40" y="738" width="600" height="50" rx="8" fill="none" stroke="#374151" stroke-width="0.5"/>
+<text class="ts" x="340" y="756" text-anchor="middle" dominant-baseline="central" fill="#6B7280">Cosgrove 2015: Fire Protection Team Lead · AIR-4.3.5.1 · Thermal Systems Branch</text>
+<text class="ts" x="340" y="774" text-anchor="middle" dominant-baseline="central" fill="#6B7280">Cosgrove 2026: CIV USN NAWCAD (USA) SME — current branch unconfirmed</text>
+
+</svg>
+</body>
+</html>
